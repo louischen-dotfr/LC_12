@@ -11,6 +11,9 @@ venv/
 *.parquet
 data/
 
+# Temporary files
+tmp/
+
 # Environment secrets (NEVER commit these)
 .env
 *.secret
