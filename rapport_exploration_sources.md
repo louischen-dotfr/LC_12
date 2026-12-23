@@ -10,7 +10,7 @@ Le rapport distingue :
 - les sources utiles pour **obtenir des labels vrai/faux ou des annotations** ;
 - les sources qui fournissent une image associée au texte, et celles qui ne fournissent qu’un lien vers une image.
 
-Une publication sera considérée comme multimodale seulement si son texte et son image peuvent être reliés de manière déterministe dans la même entrée.
+Le corpus accepte deux types d’entrées : les publications textuelles seules et les publications multimodales. Une publication est multimodale seulement si son texte et son image peuvent être reliés de manière déterministe dans la même entrée. Les articles sans image restent utiles pour l’analyse textuelle et ne doivent donc pas être supprimés automatiquement.
 
 ## 2. Schéma minimal d’une publication
 
@@ -22,8 +22,8 @@ Le pipeline devra normaliser les sources vers un schéma commun :
   "source": "nom_de_la_source",
   "title": "titre",
   "text": "texte ou résumé disponible",
-  "image_url": "https://...",
-  "local_image_path": "images/identifiant.jpg",
+  "image_url": null,
+  "local_image_path": null,
   "article_url": "https://...",
   "published_at": "2026-11-22T10:00:00Z",
   "author": null,
@@ -31,7 +31,8 @@ Le pipeline devra normaliser les sources vers un schéma commun :
   "language": "fr",
   "label": null,
   "label_source": null,
-  "extraction_method": "api|rss|scraping|dataset"
+  "extraction_method": "api|rss|scraping|dataset",
+  "modality": "text_only|text_image"
 }
 ```
 
@@ -39,14 +40,14 @@ Les champs `label` et `label_source` doivent rester nuls lorsqu’aucun label do
 
 ## Objectif d’analyse multimodale
 
-Le pipeline doit analyser séparément le texte, l’image et leur relation. Une publication dont le texte est correct mais dont l’image est fausse ou sortie de son contexte doit rester dans le corpus, avec une annotation adaptée.
+Le pipeline doit analyser séparément le texte, l’image et leur relation lorsqu’une image est disponible. Les publications textuelles seules doivent également rester dans le corpus pour l’analyse NLP et être marquées `text_only`. Une publication dont le texte est correct mais dont l’image est fausse ou sortie de son contexte doit rester dans le corpus, avec une annotation adaptée.
 
 | Élément analysé | Exemples de valeurs |
 |---|---|
 | Véracité du texte | `real`, `fake`, `unknown` |
-| Authenticité de l’image | `authentic`, `manipulated`, `ai_generated`, `unknown` |
-| Contexte de l’image | `relevant`, `out_of_context`, `unknown` |
-| Cohérence texte-image | `coherent`, `incoherent`, `unknown` |
+| Authenticité de l’image | `authentic`, `manipulated`, `ai_generated`, `not_applicable`, `unknown` |
+| Contexte de l’image | `relevant`, `out_of_context`, `not_applicable`, `unknown` |
+| Cohérence texte-image | `coherent`, `incoherent`, `not_applicable`, `unknown` |
 | Classification globale | `reliable`, `misleading_multimodal`, `fake`, `unknown` |
 
 Cette séparation permet de distinguer une fausse affirmation accompagnée d’une image réelle, un texte correct illustré par une image trompeuse et une image authentique utilisée pour un autre événement.
