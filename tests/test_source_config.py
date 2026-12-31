@@ -1,8 +1,8 @@
 from utils.source_config import get_authorized_rss_feeds, load_sources
 
 
-def test_load_sources_and_apply_defaults(tmp_path):
-    path = tmp_path / "sources.toml"
+def test_load_sources_and_apply_defaults(test_tmp_path):
+    path = test_tmp_path / "sources.toml"
     path.write_text('[[rss_feeds]]\nname = "test"\nurl = "https://rss.test/feed"\nauthorized = true\n', encoding="utf-8")
 
     sources = load_sources(path)

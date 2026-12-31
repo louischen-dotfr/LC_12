@@ -11,9 +11,9 @@ class FakeImageResponse:
         return None
 
 
-def test_download_image_saves_valid_image(monkeypatch, tmp_path):
+def test_download_image_saves_valid_image(monkeypatch, test_tmp_path):
     monkeypatch.setattr("utils.downloader.requests.get", lambda *args, **kwargs: FakeImageResponse())
-    output = tmp_path / "image.jpg"
+    output = test_tmp_path / "image.jpg"
 
     result = download_image("https://example.com/image.jpg", output)
 
@@ -21,9 +21,9 @@ def test_download_image_saves_valid_image(monkeypatch, tmp_path):
     assert Path(result).read_bytes() == b"fake-image-content"
 
 
-def test_download_image_rejects_non_image(monkeypatch, tmp_path):
+def test_download_image_rejects_non_image(monkeypatch, test_tmp_path):
     response = FakeImageResponse()
     response.headers = {"Content-Type": "text/html"}
     monkeypatch.setattr("utils.downloader.requests.get", lambda *args, **kwargs: response)
 
-    assert download_image("https://example.com/page", tmp_path / "page") is None
+    assert download_image("https://example.com/page", test_tmp_path / "page") is None

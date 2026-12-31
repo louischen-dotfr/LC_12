@@ -36,3 +36,5 @@ reports/
 # Pytest cache files
 .pytest_cache/
 pytest-cache-files-*/
+tests/.test_tmp/
+.pytest_tmp/
