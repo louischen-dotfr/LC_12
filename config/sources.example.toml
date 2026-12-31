@@ -1,0 +1,12 @@
+[[rss_feeds]]
+name = "source_a_remplacer"
+url = "https://votre-media.fr/flux.rss"
+language = "fr"
+authorized = true
+
+[[websites]]
+name = "site_a_remplacer"
+base_url = "https://votre-site.fr"
+language = "fr"
+scraping_allowed = false
+note = "Renseigner uniquement un site dont le scraping est autorisé."

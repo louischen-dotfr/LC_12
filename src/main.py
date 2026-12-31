@@ -10,6 +10,7 @@ from config import (
 from collectors.newsapi_collector import collect_newsapi
 from collectors.rss_collector import collect_rss
 from utils.validation import validate_record
+from utils.source_config import get_authorized_rss_feeds, load_sources
 
 
 logger = logging.getLogger(__name__)
@@ -38,19 +39,25 @@ def main():
         logger.exception("Échec de la collecte NewsAPI")
         newsapi_records = []
 
+    rss_records = []
     try:
-        rss_records = collect_rss(
-            "https://example.com/rss"
-        )
+        sources = load_sources()
+        rss_feeds = get_authorized_rss_feeds(sources)
+        logger.info("Flux RSS configurés : %d", len(rss_feeds))
 
-        logger.info(
-            "RSS : %d publications récupérées",
-            len(rss_records)
-        )
-
+        for feed in rss_feeds:
+            try:
+                feed_records = collect_rss(feed["url"])
+                rss_records.extend(feed_records)
+                logger.info(
+                    "RSS | source=%s | publications=%d",
+                    feed.get("name", feed["url"]),
+                    len(feed_records),
+                )
+            except Exception:
+                logger.exception("Échec de la collecte RSS | source=%s", feed.get("name", feed["url"]))
     except Exception:
-        logger.exception("Échec de la collecte RSS")
-        rss_records = []
+        logger.exception("Échec du chargement de la configuration des sources")
 
     records = newsapi_records + rss_records
 

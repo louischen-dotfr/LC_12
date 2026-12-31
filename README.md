@@ -65,6 +65,18 @@ global_label: reliable | misleading_multimodal | fake | unknown
 
 Les canaux officiels sont privilégiés. Le scraping n'est utilisé qu'après vérification de `robots.txt`, des conditions d'utilisation et des limites de fréquence.
 
+Les sources RSS et les sites sont centralisés dans `config/sources.toml`. Le fichier `config/sources.example.toml` fournit la structure attendue. Il faut remplacer les URLs d'exemple par des flux et sites réellement autorisés avant l'exécution.
+
+```toml
+[[rss_feeds]]
+name = "nom_du_media"
+url = "https://media.fr/flux.rss"
+language = "fr"
+authorized = true
+```
+
+Un flux dont `authorized` vaut `false` est ignoré par le pipeline. Les clés API restent dans `.env` et ne sont pas placées dans le fichier des sources.
+
 ## Données de sortie
 
 Les publications normalisées sont enregistrées dans `data/raw/` au format JSONL. Les images valides sont stockées dans `data/images/` et les logs dans `data/logs/`.
