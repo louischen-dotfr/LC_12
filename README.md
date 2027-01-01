@@ -60,12 +60,16 @@ global_label: reliable | misleading_multimodal | fake | unknown
 ## Sources et méthodes
 
 - NewsAPI ou NewsData.io : API REST avec `requests` ;
-- flux RSS : parsing avec `feedparser` ;
+- Euronews : flux MRSS officiels avec `feedparser` ;
 - site autorisant le scraping : `BeautifulSoup` ou `Scrapy`.
 
 Les canaux officiels sont privilégiés. Le scraping n'est utilisé qu'après vérification de `robots.txt`, des conditions d'utilisation et des limites de fréquence.
 
 Les sources RSS et les sites sont centralisés dans `config/sources.toml`. Le fichier `config/sources.example.toml` fournit la structure attendue. Il faut remplacer les URLs d'exemple par des flux et sites réellement autorisés avant l'exécution.
+
+Les flux actuellement configurés sont Euronews Monde, Business, Santé et BBC News. Wikinews France est déclaré comme site HTML autorisé, mais ses URLs d'articles doivent être ajoutées après vérification de la licence de chaque image. FakeNewsNet est également déclaré dans `dataset_sources` comme source de données annotées pour l'entraînement et l'évaluation. Il ne sera pas collecté à chaque exécution du pipeline RSS : il devra être chargé par un module de dataset séparé. NewsData.io est une alternative possible à NewsAPI pour comparer les résultats d'API.
+
+Les sites de fact-checking sont documentés dans `fact_check_sources`, mais désactivés pour le scraping automatisé tant qu'une autorisation ou une méthode d'accès officielle n'est pas disponible. AFP Factuel interdit notamment l'extraction automatisée sans autorisation écrite ; les contenus du Monde, de PolitiFact et de Snopes sont également soumis à des restrictions de reproduction.
 
 ```toml
 [[rss_feeds]]

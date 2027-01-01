@@ -10,3 +10,13 @@ base_url = "https://votre-site.fr"
 language = "fr"
 scraping_allowed = false
 note = "Renseigner uniquement un site dont le scraping est autorisé."
+
+[[dataset_sources]]
+name = "dataset_a_remplacer"
+url = "https://exemple.org/dataset"
+language = "en"
+format = "json_or_csv"
+modalities = ["text", "image"]
+labels = ["fake", "real"]
+role = "training_and_evaluation"
+access_method = "download_or_api"

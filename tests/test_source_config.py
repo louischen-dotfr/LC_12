@@ -9,6 +9,8 @@ def test_load_sources_and_apply_defaults(test_tmp_path):
 
     assert len(sources["rss_feeds"]) == 1
     assert sources["websites"] == []
+    assert sources["dataset_sources"] == []
+    assert sources["fact_check_sources"] == []
 
 
 def test_only_authorized_feeds_are_returned():

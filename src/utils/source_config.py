@@ -17,6 +17,8 @@ def load_sources(path=DEFAULT_SOURCES_PATH):
 
     sources.setdefault("rss_feeds", [])
     sources.setdefault("websites", [])
+    sources.setdefault("dataset_sources", [])
+    sources.setdefault("fact_check_sources", [])
     return sources
 
 
